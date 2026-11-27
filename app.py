@@ -34,10 +34,13 @@ st.set_page_config(
 init_db()
 
 
-def parse_date(value: str | None) -> date | None:
-    if not value:
+def parse_date(value) -> date | None:
+    if value is None or pd.isna(value):
         return None
-    return date.fromisoformat(value[:10])
+    s = str(value).strip()
+    if not s:
+        return None
+    return date.fromisoformat(s[:10])
 
 
 def fmt_date(value: str | None, doc_flag: bool = False) -> str:
