@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+midias/
+.streamlit/secrets.toml
